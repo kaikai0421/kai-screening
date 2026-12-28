@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#040914"><title>KAI / BlueMaster · 转正述职</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#040914"><link rel="icon" href="data:,"><title>KAI / BlueMaster · 转正述职</title>
 <style>body{background:#040914;color:white;margin:0}#load{display:grid;place-content:center;height:95vh;text-align:center;font:15px system-ui}#load strong{font-size:58px;letter-spacing:-4px}#load b{color:#528dff}#load p{color:#bed6ff}</style></head>
 <body><div id="load"><strong>KAI<b>.</b></strong><p>正在加载作品…</p></div>
 <script>
@@ -20,12 +20,13 @@ async function openFile(name,progress){
  return await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))
  }catch(e){if(i)throw e}
 }
-const {html,css,script,files}=JSON.parse(new TextDecoder().decode(await openFile('start.bin')))
+const {html,css,script,files,carousel}=JSON.parse(new TextDecoder().decode(await openFile('start.bin')))
 document.head.appendChild(document.createElement('style')).textContent=css
 document.body.innerHTML=html
 const cache=new Map()
 async function bind(el,s,prop){
  if(!s||el[prop]||el.dataset[prop+'Busy'])return
+ if(el.closest("#orbit,.curtain")&&carousel[s]){el.src=carousel[s];return}
  if(s.startsWith('blob:')){el[prop]=s;return}
  if(!files[s]){console.warn('missing',s);return}
  const [id,mime,size]=files[s],movie=mime==='video/mp4',modal=el.closest('#inside')
