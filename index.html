@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#040914"><title>KAI / BlueMaster · 转正述职</title>
+<style>body{background:#040914;color:white;margin:0}#load{display:grid;place-content:center;height:95vh;text-align:center;font:15px system-ui}#load strong{font-size:58px;letter-spacing:-4px}#load b{color:#528dff}#load p{color:#bed6ff}</style></head>
+<body><div id="load"><strong>KAI<b>.</b></strong><p>正在加载作品…</p></div>
+<script>
+(async()=>{
+const token=location.hash.slice(1).split(/[?&]/)[0]
+if(!/^[a-f0-9]{64}$/.test(token)){document.querySelector('#load p').textContent='请使用收到的完整分享链接打开';return}
+const key=await crypto.subtle.importKey('raw',new Uint8Array(token.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['decrypt'])
+async function openFile(name,progress){
+ for(let i=0;i<2;i++)try{
+ const r=await fetch(name,{cache:i?'reload':'default'})
+ if(!r.ok)throw Error(name+' '+r.status)
+ let buf
+ if(progress&&r.body?.getReader){
+ const reader=r.body.getReader(),chunks=[]
+ let count=0
+ while(true){const {value,done}=await reader.read();if(done)break;chunks.push(value);count+=value.length;progress(count)}
+ buf=await new Blob(chunks).arrayBuffer()
+ }else buf=await r.arrayBuffer()
+ return await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))
+ }catch(e){if(i)throw e}
+}
+const {html,css,script,files}=JSON.parse(new TextDecoder().decode(await openFile('start.bin')))
+document.head.appendChild(document.createElement('style')).textContent=css
+document.body.innerHTML=html
+const cache=new Map()
+async function bind(el,s,prop){
+ if(!s||el[prop]||el.dataset[prop+'Busy'])return
+ if(s.startsWith('blob:')){el[prop]=s;return}
+ if(!files[s]){console.warn('missing',s);return}
+ const [id,mime,size]=files[s],movie=mime==='video/mp4',modal=el.closest('#inside')
+ el.dataset[prop+'Busy']='1'
+ try{
+ if(!cache.has(id))cache.set(id,openFile(id,movie&&modal?count=>{
+ const status=modal.querySelector('#state')
+ if(status&&el.isConnected)status.textContent='加载中　'+Math.min(99,Math.floor(count/size*100))+'%'
+ }:null).then(data=>URL.createObjectURL(new Blob([data],{type:mime}))))
+ const url=await cache.get(id)
+ if(!el.isConnected)return
+ el[prop]=url
+ if(movie && (modal||(!blocked()&&el.closest('.on'))))el.play().catch(()=>{})
+ }catch(e){cache.delete(id);console.warn(e);if(modal&&el.isConnected){const m=modal.querySelector('#state')||modal.appendChild(document.createElement('p'));m.textContent='加载失败，请关闭后重试'}}
+ finally{delete el.dataset[prop+'Busy']}
+}
+function hydrate(){
+ document.querySelectorAll('section.on [data-file],dialog[open] [data-file],.ghost [data-file]').forEach(el=>{
+ if(el.dataset.cover)bind(el,el.dataset.cover,'poster')
+ bind(el,el.dataset.file,'src')
+ })
+}
+let pending=false
+new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;hydrate()})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','class','data-file']})
+const app=document.createElement('script');app.textContent=script;document.body.append(app);hydrate()
+})().catch(e=>{console.error(e);const p=document.querySelector('#load p');if(p)p.textContent='请刷新重试，或复制完整链接到浏览器打开'})
+</script></body></html>
