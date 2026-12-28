@@ -24,13 +24,79 @@ const {html,css,script,files,carousel}=JSON.parse(new TextDecoder().decode(await
 document.head.appendChild(document.createElement('style')).textContent=css
 document.body.innerHTML=html
 const cache=new Map()
+const streams={"extra/blue.mp4":["4e0190634c0850d50bc1.bin","video/mp4; codecs=\"avc1.640015\"",[65564,65564,55809],3.84],"extra/fall.mp4":["1c7ca3e3de4c9f2a3197.bin","video/mp4; codecs=\"avc1.640015\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,4454],13],"extra/green.mp4":["07eff7e9deef7b451345.bin","video/mp4; codecs=\"avc1.640015\"",[65564,65564,65564,38003],3.76],"extra/home.mp4":["6a376fcf333c3765c8dd.bin","video/mp4; codecs=\"avc1.64001e\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,45492],10],"extra/red.mp4":["b0d670dff43075192eb7.bin","video/mp4; codecs=\"avc1.640015\"",[65564,65564,24603],3.88],"extra/sb1.mp4":["60ebf71e27668ac3317a.bin","video/mp4; codecs=\"avc1.640015\"",[65564,65564,65564,18999],8.64],"extra/sb2.mp4":["a961857c7db1daf20d31.bin","video/mp4; codecs=\"avc1.640015\"",[65564,65564,65564,65564,13369],8.8],"extra/sb3.mp4":["c49a94088b5a9778bdd1.bin","video/mp4; codecs=\"avc1.640015\"",[65564,65564,65564,65564,65564,65564,30935],8.6],"extra/x.mp4":["175460342f7bf60da59c.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,6416],14],"film/fall.mp4":["aa0950b69c05a3b37602.bin","video/mp4; codecs=\"avc1.640020, mp4a.40.2\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,51226],30.066667],"film/home.mp4":["c40cff23168fbc0a6625.bin","video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,51225],34.633333],"film/mi.mp4":["4dbfe9093ccd4da4204f.bin","video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,27679],34.64],"film/mo.mp4":["11b994cd949b182a895e.bin","video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,52898],40],"film/new.mp4":["2de0e40cedc29bba0298.bin","video/mp4; codecs=\"avc1.64001e, mp4a.40.2\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,889],20.041667],"film/old.mp4":["d07c2090ff4b8fb884bd.bin","video/mp4; codecs=\"avc1.64001e, mp4a.40.2\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,24983],15.041667],"film/sb.mp4":["f86c7a75f1705c09e9e3.bin","video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,60303],53.52],"media/v/ad2.mp4":["4b46e8610863e8039ffc.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,975],5.04],"media/v/aidol.mp4":["3c7257c380b4269eee45.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,48972],5],"media/v/campus.mp4":["51a4b8d9a5d656ef9c03.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,42459],5],"media/v/foley.mp4":["7f77d867b1a61eccfb58.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,14706],5.52],"media/v/gatorade.mp4":["4f14352d1cb15e616d94.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,16479],5],"media/v/hana.mp4":["4cc3d97eadfa71bcd8b7.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,31867],6],"media/v/leshi.mp4":["e4510a49e4284e8524b7.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,25005],8.32],"media/v/lilith.mp4":["d2674cca457de787b8a8.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,48430],5],"media/v/odp.mp4":["2d29179ae18a4276e383.bin","video/mp4; codecs=\"avc1.64001e\"",[65564,65564,65564,65564,65564,65564,65564,24675],5],"media/v/s2049.mp4":["80c39e122f740c64a9d3.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,48489],5],"media/v/wanchai.mp4":["76fdcd89be62288d51e5.bin","video/mp4; codecs=\"avc1.64001f\"",[65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,65564,3009],5]}
+const one=(src,type)=>new Promise((resolve,reject)=>{
+ const clear=()=>{src.removeEventListener(type,ok);src.removeEventListener('error',fail)}
+ const ok=()=>{clear();resolve()},fail=()=>{clear();reject(Error('media'))}
+ src.addEventListener(type,ok);src.addEventListener('error',fail)
+})
+async function* frames([id,,lens],signal){
+ const r=await fetch(id,{signal,priority:'high'})
+ if(!r.ok)throw Error('media '+r.status)
+ const reader=r.body?.getReader?.()
+ let buf=reader?new Uint8Array():new Uint8Array(await r.arrayBuffer())
+ try{
+ for(const [i,n] of lens.entries()){
+ while(buf.length<n){
+ const {value,done}=await reader.read()
+ if(done)throw Error('interrupted')
+ const tmp=new Uint8Array(buf.length+value.length);tmp.set(buf);tmp.set(value,buf.length);buf=tmp
+ }
+ yield await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12),additionalData:new TextEncoder().encode(id+'/'+i)},key,buf.slice(12,n))
+ buf=buf.subarray(n)
+ }
+ }finally{reader?.releaseLock()}
+}
+function playReady(v){
+ if(v.isConnected&&(v.closest('#inside')||(!blocked()&&v.closest('.on'))))v.play().catch(()=>{})
+}
+async function fast(v,path){
+ const info=streams[path], [id,mime,,duration]=info
+ const modal=v.closest('#inside')
+ const ctl=new AbortController()
+ const status=modal&&document.createElement('div')
+ if(status){
+ status.style='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:30px;background:#051538dd;color:white;font:14px sans-serif;pointer-events:none'
+ status.textContent='加载中…';modal.append(status)
+ v.addEventListener('playing',()=>status.hidden=true)
+ v.addEventListener('canplay',()=>status.hidden=true)
+ v.addEventListener('waiting',()=>status.hidden=false)
+ }
+ let url
+ if(modal)player.addEventListener('close',()=>{ctl.abort();if(url)URL.revokeObjectURL(url)},{once:true})
+ try{
+ if(window.MediaSource?.isTypeSupported(mime)){
+ const ms=new MediaSource(),opened=one(ms,'sourceopen')
+ v.src=url=URL.createObjectURL(ms)
+ playReady(v)
+ await opened
+ const sb=ms.addSourceBuffer(mime);ms.duration=duration
+ for await(const chunk of frames(info,ctl.signal)){
+ if(!v.isConnected)return
+ sb.appendBuffer(chunk);await one(sb,'updateend')
+ }
+ if(ms.readyState==='open')ms.endOfStream()
+ }else{
+ const parts=[]
+ for await(const chunk of frames(info,ctl.signal))parts.push(chunk)
+ if(v.isConnected){v.src=url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));playReady(v)}
+ }
+ }catch(e){
+ if(ctl.signal.aborted)return
+ console.warn('media fallback',path,e.message)
+ if(url)URL.revokeObjectURL(url)
+ v.removeAttribute('src');v.dataset.original='1';delete v.dataset.srcBusy
+ await bind(v,path,'src')
+ }
+}
+
 async function bind(el,s,prop){
  if(!s||el[prop]||el.dataset[prop+'Busy'])return
  if(el.closest("#orbit,.curtain")&&carousel[s]){el.src=carousel[s];return}
  if(s.startsWith('blob:')){el[prop]=s;return}
  if(!files[s]){console.warn('missing',s);return}
  const [id,mime,size]=files[s],movie=mime==='video/mp4',modal=el.closest('#inside')
- el.dataset[prop+'Busy']='1'
+ el.dataset[prop+'Busy']='1';if(movie&&streams[s]&&!el.dataset.original)return fast(el,s)
  try{
  if(!cache.has(id))cache.set(id,openFile(id,movie&&modal?count=>{
  const status=modal.querySelector('#state')
@@ -44,13 +110,27 @@ async function bind(el,s,prop){
  finally{delete el.dataset[prop+'Busy']}
 }
 function hydrate(){
- document.querySelectorAll('section.on [data-file],dialog[open] [data-file],.ghost [data-file]').forEach(el=>{
- if(el.dataset.cover)bind(el,el.dataset.cover,'poster')
+ document.querySelectorAll('section.on video[data-file], dialog[open] video[data-file], section.on img[data-file],dialog[open] img[data-file],.ghost [data-file]').forEach(el=>{
+ if(el.closest('#wall')&&el.closest('#wall').offsetWidth===0)return; if(el.dataset.cover)bind(el,el.dataset.cover,'poster')
  bind(el,el.dataset.file,'src')
  })
 }
 let pending=false
-new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;hydrate()})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','class','data-file']})
+let lastSection
+function warm(){
+ const active=document.querySelector('section.on')
+ if(!active||lastSection===active||navigator.connection?.saveData)return
+ lastSection=active
+ setTimeout(()=>{
+ if(lastSection!==active||document.querySelector('dialog[open]'))return
+ const next=active.nextElementSibling
+ next?.querySelectorAll('video[data-cover]').forEach(v=>bind(v,v.dataset.cover,'poster'))
+ if(!active.querySelector('video')&&next?.querySelector('[data-clip]')){
+ next.querySelectorAll('video[data-clip]').forEach(v=>bind(v,v.dataset.file,'src'))
+ }
+ },1250)
+}
+new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;hydrate();warm()})}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','class','data-file']})
 const app=document.createElement('script');app.textContent=script;document.body.append(app);hydrate()
 })().catch(e=>{console.error(e);const p=document.querySelector('#load p');if(p)p.textContent='请刷新重试，或复制完整链接到浏览器打开'})
 </script></body></html>
